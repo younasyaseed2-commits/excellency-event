@@ -1,0 +1,201 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excellency: The Experience</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        body, html { height: 100%; margin: 0; font-family: 'Poppins', sans-serif; overflow: hidden; }
+
+        /* BACKGROUND VIDEO */
+        #bg-video { position: fixed; right: 0; bottom: 0; min-width: 100%; min-height: 100%; z-index: -2; object-fit: cover; }
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: -1; }
+
+        /* --- TOP BUTTONS (ADMIN & STAFF) --- */
+        .admin-btn {
+            position: absolute; top: 30px; right: 30px;
+            color: #ffc107; font-size: 1.1rem; font-weight: bold;
+            text-decoration: none; border: 2px solid #ffc107;
+            padding: 10px 20px; border-radius: 30px;
+            transition: all 0.3s; z-index: 100;
+        }
+        .admin-btn:hover { background: #ffc107; color: black; transform: scale(1.05); }
+
+        .staff-btn {
+            position: absolute; top: 30px; left: 30px;
+            color: white; font-size: 1.1rem; font-weight: bold;
+            text-decoration: none; border: 2px solid white;
+            padding: 10px 20px; border-radius: 30px;
+            transition: all 0.3s; z-index: 100;
+        }
+        .staff-btn:hover { background: white; color: black; transform: scale(1.05); }
+
+        /* DASHBOARD BUTTON (For Logged In Users) */
+        .dashboard-btn {
+            position: absolute; top: 30px; right: 30px;
+            color: #0dcaf0; font-size: 1.5rem; font-weight: bold;
+            text-decoration: none; border: 2px solid #0dcaf0;
+            padding: 8px 20px; border-radius: 30px;
+            transition: all 0.3s; z-index: 100;
+        }
+        .dashboard-btn:hover { background: #0dcaf0; color: black; }
+
+        /* --- CUSTOMER SUPPORT BUTTON --- */
+        .support-btn {
+            position: fixed; bottom: 30px; right: 30px;
+            background-color: #25d366; color: white;
+            font-size: 1.5rem; padding: 12px 18px;
+            border-radius: 50%; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: transform 0.3s; z-index: 200;
+            text-decoration: none; display: flex; align-items: center; justify-content: center;
+        }
+        .support-btn:hover { transform: scale(1.1); color: white; background-color: #20b85c; }
+
+        /* --- FOOTER BRANDING --- */
+        .brand-footer {
+            position: fixed; bottom: 15px; width: 100%; text-align: center;
+            color: rgba(255, 255, 255, 0.5); font-size: 0.8rem; letter-spacing: 1px;
+            z-index: 50;
+        }
+
+        /* --- PULSE ANIMATION (REGISTER BUTTON) --- */
+        @keyframes pulse-blue {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(13, 110, 253, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 20px rgba(13, 110, 253, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(13, 110, 253, 0); }
+        }
+
+        .btn-register {
+            background: linear-gradient(45deg, #0d6efd, #00c6ff);
+            color: white;
+            padding: 18px 60px;
+            border-radius: 50px;
+            font-weight: 900;
+            text-decoration: none;
+            font-size: 1.8rem;
+            transition: transform 0.3s;
+            display: inline-block;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            animation: pulse-blue 2s infinite; /* POP EFFECT */
+        }
+        .btn-register:hover {
+            transform: scale(1.1);
+            color: white;
+            background: linear-gradient(45deg, #00c6ff, #0d6efd);
+            animation: none;
+        }
+
+        /* --- MOBILE RESPONSIVE (Small Screens) --- */
+        @media (max-width: 768px) {
+            /* Shrink Buttons */
+            .admin-btn, .staff-btn, .dashboard-btn {
+                font-size: 0.75rem;
+                padding: 6px 12px;
+                top: 15px;
+            }
+            .admin-btn, .dashboard-btn { right: 15px; }
+            .staff-btn { left: 15px; }
+
+            /* Adjust Titles */
+            h1 { font-size: 2.5rem !important; }
+            .hero-logo { width: 120px !important; }
+
+            /* Adjust Register Button */
+            .btn-register { font-size: 1.2rem; padding: 14px 40px; }
+
+            /* Support & Footer */
+            .support-btn { bottom: 20px; right: 20px; font-size: 1.2rem; padding: 10px 15px; }
+            .brand-footer { font-size: 0.65rem; bottom: 5px; }
+        }
+
+        .hero-container { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: white; padding: 20px; }
+        .hero-logo { width: 180px; margin-bottom: 20px; animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-15px); } 100% { transform: translateY(0px); } }
+    </style>
+</head>
+<body>
+
+    <video autoplay muted loop id="bg-video"><source src="{% static 'bg_video.mp4' %}" type="video/mp4"></video>
+    <div class="overlay"></div>
+
+    {% if request.user.is_authenticated %}
+        <a href="{% url 'dashboard' %}" class="dashboard-btn" title="Go to Dashboard">
+            <i class="bi bi-speedometer2"></i> Dashboard
+        </a>
+    {% else %}
+        <a href="{% url 'admin_login' %}?role=Staff" class="staff-btn"><i class="bi bi-person-badge"></i> Staff</a>
+        <a href="{% url 'admin_login' %}?role=Admin" class="admin-btn"><i class="bi bi-shield-lock-fill"></i> Admin</a>
+    {% endif %}
+
+    <a href="https://wa.me/919895399642" target="_blank" class="support-btn" title="Customer Support">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <div class="hero-container">
+        <img src="{% static 'logo.png' %}" alt="Logo" class="hero-logo">
+        <h1 class="display-3 fw-bold" style="letter-spacing: 2px;">EXCELLENCY</h1>
+        <p class="fs-4 text-light">THE EXPERIENCE</p>
+
+        <div class="mb-4 fs-3 fw-bold">
+            Total Registered:
+            <span class="text-warning display-4 fw-bold" id="total-count">0</span>
+        </div>
+
+        <div class="mb-5 d-flex gap-2 justify-content-center">
+            <div class="bg-dark bg-opacity-50 p-3 rounded" style="min-width: 70px;"><span class="h4 d-block fw-bold" id="days">00</span><small style="font-size:0.7em">DAYS</small></div>
+            <div class="bg-dark bg-opacity-50 p-3 rounded" style="min-width: 70px;"><span class="h4 d-block fw-bold" id="hours">00</span><small style="font-size:0.7em">HRS</small></div>
+            <div class="bg-dark bg-opacity-50 p-3 rounded" style="min-width: 70px;"><span class="h4 d-block fw-bold" id="minutes">00</span><small style="font-size:0.7em">MINS</small></div>
+            <div class="bg-dark bg-opacity-50 p-3 rounded" style="min-width: 70px;"><span class="h4 d-block fw-bold" id="seconds">00</span><small style="font-size:0.7em">SECS</small></div>
+        </div>
+
+        <a href="{% url 'register' %}" class="btn-register">REGISTER NOW</a>
+    </div>
+
+    <div class="brand-footer">
+        Powered by <strong>Thwaiba Technologies Pvt Limited</strong>
+    </div>
+
+    <script>
+        // --- 1. ANIMATED COUNTER (FAST SPEED) ---
+        const targetCount = {{ total_count }};
+        const countElement = document.getElementById('total-count');
+
+        if(targetCount > 0) {
+            // SPEED SETTING: 1500ms = 1.5 Seconds (Fast)
+            const duration = 1500;
+
+            const frameRate = 20;
+            const totalFrames = duration / frameRate;
+            const increment = targetCount / totalFrames;
+
+            let currentCount = 0;
+            const counterTimer = setInterval(() => {
+                currentCount += increment;
+                if(currentCount >= targetCount) {
+                    currentCount = targetCount;
+                    clearInterval(counterTimer);
+                }
+                countElement.innerText = Math.floor(currentCount);
+            }, frameRate);
+        } else {
+            countElement.innerText = 0;
+        }
+
+        // --- 2. COUNTDOWN TIMER ---
+        const eventDate = new Date("Feb 01, 2026 09:00:00").getTime();
+        setInterval(function() {
+            const now = new Date().getTime();
+            const d = eventDate - now;
+            document.getElementById("days").innerText = Math.floor(d / (1000 * 60 * 60 * 24));
+            document.getElementById("hours").innerText = Math.floor((d % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById("minutes").innerText = Math.floor((d % (1000 * 60 * 60)) / (1000 * 60));
+            document.getElementById("seconds").innerText = Math.floor((d % (1000 * 60)) / 1000);
+        }, 1000);
+    </script>
+</body>
+</html>
