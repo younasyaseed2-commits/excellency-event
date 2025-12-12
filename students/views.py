@@ -298,3 +298,5 @@ def student_delete_view(request, student_id):
 def logout_view(request):
     logout(request)
     return redirect('home')
+account_sid = os.environ.get('TWILIO_ACCOUNT_SID')
+auth_token = os.environ.get('TWILIO_AUTH_TOKEN')
