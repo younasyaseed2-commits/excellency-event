@@ -17,5 +17,13 @@ class Student(models.Model):
     place = models.CharField(max_length=100)
     registered_at = models.DateTimeField(auto_now_add=True)
 
+    # --- NEW FIELD FOR PAYMENT ---
+    payment_reference = models.CharField(
+        max_length=100,
+        blank=True,
+        null=True,
+        verbose_name="Transaction ID"
+    )
+
     def __str__(self):
         return self.name
